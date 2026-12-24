@@ -8,36 +8,26 @@ const categories = Object.entries(questions);
 const IEO_EXAMPLES = 10;
 const ieoCategories = Object.entries(words).map(([name, list]) => [name, Object.entries(list)]);
 
-/** 검색 로봇도 읽을 수 있게 questions.json의 예시 질문을 HTML에 넣는다. */
+const countOf = (groups) => String(groups.flatMap(([, list]) => list).length);
+const listOf = (groups, max, format) =>
+  groups
+    .map(([name, list]) => {
+      const items = list.slice(0, max).map((item) => `<li>${format(item)}</li>`);
+      return `<h3>${name}</h3><ul>${items.join('')}</ul>`;
+    })
+    .join('\n');
+
+/** 검색 로봇도 읽을 수 있게 두 게임의 예시와 문제 수를 HTML에 넣는다. */
 const examples = () => ({
   name: 'question-examples',
   transformIndexHtml: (html) =>
     html
-      .replaceAll('%QUESTION_COUNT%', String(categories.flatMap(([, list]) => list).length))
-      .replace(
-        '<!--question-examples-->',
-        categories
-          .map(
-            ([category, list]) =>
-              `<h3>${category}</h3><ul>${list
-                .slice(0, EXAMPLES)
-                .map((q) => `<li>${q}</li>`)
-                .join('')}</ul>`,
-          )
-          .join('\n'),
-      )
-      .replaceAll('%IEO_COUNT%', String(ieoCategories.flatMap(([, list]) => list).length))
+      .replaceAll('%QUESTION_COUNT%', countOf(categories))
+      .replace('<!--question-examples-->', listOf(categories, EXAMPLES, (q) => q))
+      .replaceAll('%IEO_COUNT%', countOf(ieoCategories))
       .replace(
         '<!--ieo-examples-->',
-        ieoCategories
-          .map(
-            ([category, list]) =>
-              `<h3>${category}</h3><ul>${list
-                .slice(0, IEO_EXAMPLES)
-                .map(([word, answers]) => `<li>${word} → ${answers.join(', ')}</li>`)
-                .join('')}</ul>`,
-          )
-          .join('\n'),
+        listOf(ieoCategories, IEO_EXAMPLES, ([word, answers]) => `${word} → ${answers.join(', ')}`),
       ),
 });
 
@@ -59,7 +49,31 @@ const siteVerification = () => ({
   },
 });
 
+/** 접속 통계(Google Analytics). 본 사이트에서만 켜서 로컬과 미리보기 접속은 세지 않는다. */
+const GA_ID = 'G-KP55EPLQN2';
+const analytics = () => ({
+  name: 'analytics',
+  transformIndexHtml: () => [
+    {
+      tag: 'script',
+      injectTo: 'head',
+      children: `
+if (location.hostname === 'suljari.pages.dev') {
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', '${GA_ID}', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
+  document.head.append(s);
+}
+`,
+    },
+  ],
+});
+
 export default defineConfig({
-  plugins: [examples(), siteVerification()],
-  build: { rolldownOptions: { input: ['index.html', 'manjangilchi/index.html', 'ieomalhagi/index.html'] } },
+  plugins: [examples(), siteVerification(), analytics()],
+  build: { rolldownOptions: { input: ['index.html', 'manjangilchi/index.html', 'ieomalhagi/index.html', 'privacy/index.html'] } },
 });

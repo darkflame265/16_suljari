@@ -1,8 +1,6 @@
 import data from './questions.json';
 import { SCORE_COUNTS } from './deck';
 
-export { Deck } from './deck';
-
 export type Category = keyof typeof data;
 export type Mode = 'host' | 'nohost';
 
@@ -78,4 +76,4 @@ export function restoreSettings(raw: unknown): Settings {
 export const poolOf = (categories: Category[]) => categories.flatMap((c) => QUESTIONS[c]);
 
 export const categoryOf = (question: string) =>
-  (Object.keys(QUESTIONS) as Category[]).find((c) => QUESTIONS[c].includes(question));
+  CATEGORIES.find((c) => QUESTIONS[c].includes(question));

@@ -1,6 +1,5 @@
 import {
   CATEGORY_GROUPS,
-  Deck,
   GENERAL,
   QUESTIONS,
   categoryOf,
@@ -10,9 +9,10 @@ import {
   toggleCategory,
 } from './game';
 import type { Category, Mode } from './game';
-import { SCORE_COUNTS } from './deck';
+import { Deck } from './deck';
 import { showReceipt } from './receipt';
-import { $, allowSleep, beep as playBeep, button, input, keepAwake, load, pop, save } from './browser';
+import { checkboxChip, progressText, renderStart, setupNavigation, setupScoreMode } from './screen';
+import { $, beep as playBeep, button, input, keepAwake, load, pop, save } from './browser';
 
 type Phase = 'question' | 'counting' | 'reveal' | 'done';
 
@@ -28,18 +28,13 @@ const savedCurrent = load('current');
 let resume: string | null = typeof savedCurrent === 'string' ? savedCurrent : null;
 
 // ---------- 시작 화면 ----------
-const chip = (c: Category) =>
-  `<label class="chip"><input type="checkbox" value="${c}" /><span>${c}</span></label>`;
 $('categories').innerHTML = CATEGORY_GROUPS.map(
   ({ name, help, categories }) =>
-    `<div role="group" aria-label="${name}"><h2>${name}<small>${help}</small></h2><div class="chips">${categories.map(chip).join('')}</div></div>`,
+    `<div role="group" aria-label="${name}"><h2>${name}<small>${help}</small></h2><div class="chips">${categories.map(checkboxChip).join('')}</div></div>`,
 ).join('');
 const chips = [...document.querySelectorAll<HTMLInputElement>('#categories input')];
 const radios = [...document.querySelectorAll<HTMLInputElement>('input[name=mode]')];
-$('score-counts').innerHTML = SCORE_COUNTS.map(
-  (n) => `<label class="chip"><input type="radio" name="score-count" value="${n}" /><span>${n ? `${n}문제` : '전부'}</span></label>`,
-).join('');
-const scoreRadios = [...document.querySelectorAll<HTMLInputElement>('input[name=score-count]')];
+const renderScoreMode = setupScoreMode(settings, renderHome);
 
 /** 점수 모드 한 판의 문제 수 */
 const roundSize = () => settings.scoreCount || poolOf(settings.categories).length;
@@ -58,16 +53,8 @@ function renderHome() {
   $('auto-count-help').textContent = settings.countdown
     ? '문제가 나오고 5초 뒤 저절로 세기 시작해요'
     : '카운트다운을 켜야 쓸 수 있어요';
-  input('score-mode').checked = settings.scoreMode;
-  $('score-counts').hidden = !settings.scoreMode;
-  scoreRadios.forEach((r) => (r.checked = Number(r.value) === settings.scoreCount));
-  const count = poolOf(settings.categories).length;
-  button('start').classList.toggle('blocked', !count);
-  button('start').innerHTML = count
-    ? settings.scoreMode
-      ? `${roundSize()}문제 도전 시작`
-      : `${count}문제로 시작`
-    : '아직 시작할 수 없어요<small>문제 유형을 1개 이상 골라주세요</small>';
+  renderScoreMode();
+  renderStart(poolOf(settings.categories).length, settings.scoreMode, roundSize());
 }
 
 radios.forEach((r) =>
@@ -95,17 +82,6 @@ input('auto-count').addEventListener('change', () => {
   settings.autoCount = input('auto-count').checked;
   renderHome();
 });
-input('score-mode').addEventListener('change', () => {
-  settings.scoreMode = input('score-mode').checked;
-  renderHome();
-});
-scoreRadios.forEach((r) =>
-  r.addEventListener('change', () => {
-    settings.scoreCount = Number(r.value);
-    renderHome();
-  }),
-);
-
 // ---------- 게임 화면 ----------
 let phase: Phase = 'question';
 let count = 3;
@@ -166,8 +142,7 @@ function renderGame() {
   }
   $('question').textContent = phase === 'done' ? '준비한 문제를 다 풀었어요!' : q;
   $('progress').hidden = !scoreMode || phase === 'done';
-  const order = [...results.keys()].indexOf(q);
-  $('progress').textContent = `${order < 0 ? results.size + 1 : order + 1} / ${roundSize()}`;
+  $('progress').textContent = progressText(results, q, roundSize());
   $('category').textContent = phase === 'done' ? '' : (categoryOf(q) ?? '');
   $('signal').textContent = {
     question: settings.countdown
@@ -221,7 +196,7 @@ function nextQuestion() {
 }
 
 /** 점수 모드는 새 문제가 없어도 전에 나온 문제로 채워 한 판을 시작한다. */
-function startRound(from: string | null = null) {
+function startRound(from: string | null) {
   results.clear();
   stoppedAt = null;
   const q = deck.start(poolOf(settings.categories), from) ?? (settings.scoreMode ? deck.refill([]) : null);
@@ -283,10 +258,9 @@ const tappedTooSoon = () => performance.now() - phaseAt < TAP_GUARD_MS;
 button('primary').addEventListener('click', () => {
   if (tappedTooSoon()) return;
   if (phase === 'counting') cancelCountdown();
-  else if (phase === 'done' && settings.scoreMode) startRound();
-  else if (phase === 'done') {
-    presentQuestion(deck.reshuffle() !== null);
-  } else if (phase === 'question' && settings.countdown) startCountdown();
+  else if (phase === 'done' && settings.scoreMode) startRound(null);
+  else if (phase === 'done') presentQuestion(deck.reshuffle() !== null);
+  else if (phase === 'question' && settings.countdown) startCountdown();
   else nextQuestion();
 });
 button('back').addEventListener('click', () => {
@@ -303,7 +277,6 @@ button('skip').addEventListener('click', () => {
 });
 button('success').addEventListener('click', () => judge(true));
 button('fail').addEventListener('click', () => judge(false));
-button('to-home').addEventListener('click', () => history.back());
 button('again').addEventListener('click', startCountdown);
 button('sound').addEventListener('click', () => {
   settings.sound = !settings.sound;
@@ -314,55 +287,19 @@ button('sound').addEventListener('click', () => {
 $('game').addEventListener('pointerdown', (e) => {
   if (!(e.target as Element).closest('button')) stopAuto();
 });
-document.addEventListener('keydown', (e) => {
-  if (e.code !== 'Space' || $('game').hidden || (e.target as Element).closest('button')) return;
-  e.preventDefault();
-  if (!e.repeat && !button('primary').hidden) button('primary').click();
-});
-
-// ---------- 화면 전환 (휴대폰 뒤로 가기는 설정 화면으로) ----------
-function showGame() {
-  $('home').hidden = true;
-  $('game').hidden = false;
-  startRound(resume);
-  scrollTo(0, 0);
-  void keepAwake();
-}
-function showHome() {
-  stopTimers();
-  // 답을 이미 외친 문제는 이어가지 않는다.
-  const at = stoppedAt ?? phase;
-  const unanswered = (at === 'question' || at === 'counting') && !results.has(deck.current ?? '');
-  resume = unanswered ? deck.current : null;
-  $('game').hidden = true;
-  $('home').hidden = false;
-  allowSleep();
-  renderHome();
-}
-button('start').addEventListener('click', () => {
-  if (!poolOf(settings.categories).length) {
-    // 막혀 있을 때 누르면 골라야 할 곳으로 데려간다.
-    const section = $('category-section');
-    section.scrollIntoView({ block: 'center' });
-    section.classList.remove('attention');
-    void section.offsetWidth;
-    section.classList.add('attention');
-    return;
-  }
-  history.pushState('game', '');
-  showGame();
-});
-button('exit').addEventListener('click', () => {
-  if (!stopRound()) history.back();
-});
-addEventListener('popstate', (e) => {
-  if (e.state === 'game') {
-    if (poolOf(settings.categories).length) showGame();
-  } else if (!$('game').hidden) {
-    // 점수 모드 도중에 뒤로 가기를 누르면 점수가 사라지지 않게 결과부터 보여준다.
-    if (stopRound()) history.pushState('game', '');
-    else showHome();
-  }
+// ---------- 화면 전환 ----------
+setupNavigation({
+  canStart: () => poolOf(settings.categories).length > 0,
+  start: () => startRound(resume),
+  stopRound,
+  leave() {
+    stopTimers();
+    // 답을 이미 외친 문제는 이어가지 않는다.
+    const at = stoppedAt ?? phase;
+    const unanswered = (at === 'question' || at === 'counting') && !results.has(deck.current ?? '');
+    resume = unanswered ? deck.current : null;
+  },
+  renderHome,
 });
 
 // ---------- 화면을 벗어났을 때, 소리 ----------
@@ -378,7 +315,6 @@ function beep(freq: number, seconds?: number) {
   if (settings.sound) playBeep(freq, seconds);
 }
 
-if (history.state === 'game') history.replaceState(null, '');
 // 삭제되거나 바뀐 문제는 기록에서 정리한다.
 const known = new Set(Object.values(QUESTIONS).flat());
 deck.seen.forEach((q) => known.has(q) || deck.seen.delete(q));

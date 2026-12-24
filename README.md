@@ -74,8 +74,10 @@ npm run build  # 빌드
 | `src/questions.json` | 만장일치 문제 목록 |
 | `src/ieomalhagi.json` | 이어말하기 제시어와 정답 |
 | `src/lobby.ts` | 첫 화면(게임 고르기) 카드 동작 |
+| `src/screen.ts` | 두 게임이 같이 쓰는 설정 화면과 화면 전환 |
 | `src/game.ts` | 유형 선택, 문제 뽑기 규칙 |
 | `src/main.ts` | 만장일치 화면과 카운트다운 동작 |
 | `src/ieomalhagi.ts` | 이어말하기 화면 동작 |
+| `privacy/index.html` | 개인정보처리방침 |
 | `old-site/_redirects` | 예전 주소를 새 주소로 넘기는 규칙 |
 | `AGENTS.md` | 문제 작성 규칙 |

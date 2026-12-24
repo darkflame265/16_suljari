@@ -249,7 +249,7 @@ legend small {
   font-size: 0.875rem;
   font-weight: 400;
 }
-/* 특수 유형은 4개라 2개씩 놓아야 빈칸이 없다. */
+/* 특수 유형은 하나만 고르므로 일반 유형보다 크게, 2개씩 놓는다. */
 [aria-label='특수'] .chips {
   grid-template-columns: repeat(2, 1fr);
 }
@@ -336,6 +336,11 @@ legend small {
 }
 #about li {
   margin: 4px 0;
+}
+
+#about .privacy {
+  margin-top: 40px;
+  font-size: 0.85rem;
 }
 
 /* 광고가 늦게 떠도 본문이 밀리지 않게 높이를 미리 잡아둔다. */
@@ -438,8 +443,8 @@ nav button {
   line-height: 1.2;
   color: var(--accent);
 }
-/* 점수 모드 결과: 밝은 종이로 바꿔 게임 화면과 확실히 구분한다. */
-/* 계산서가 나오는 출력구. 출력구 위쪽으로 나간 종이는 보이지 않는다. */
+/* 점수 모드 결과: 밝은 종이로 바꿔 게임 화면과 확실히 구분한다.
+   계산서가 나오는 출력구. 출력구 위쪽으로 나간 종이는 보이지 않는다. */
 #printer {
   position: relative;
   width: min(100% + 16px, 396px);
@@ -597,7 +602,7 @@ footer {
   border-radius: 3px;
   background: var(--accent);
   transform-origin: left;
-  animation: drain var(--auto-ms, 10s) linear forwards;
+  animation: drain var(--auto-ms) linear forwards;
 }
 @keyframes drain {
   to {
@@ -628,7 +633,6 @@ footer {
     margin-top: 10px;
   }
 }
-
 
 /* 첫 화면: 게임 고르기 */
 #home.lobby {

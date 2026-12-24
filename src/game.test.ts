@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, CATEGORY_GROUPS, GENERAL, Deck, QUESTIONS, defaultSettings, modeDefaults, poolOf, restoreSettings, toggleCategory } from './game';
+import { CATEGORIES, CATEGORY_GROUPS, GENERAL, QUESTIONS, defaultSettings, modeDefaults, poolOf, restoreSettings, toggleCategory } from './game';
+import { Deck } from './deck';
 
 describe('문제 데이터', () => {
   it('유형마다 20개 이상이고 전체에 중복이 없다', () => {

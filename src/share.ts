@@ -10,7 +10,7 @@ export interface Receipt {
   url: string;
 }
 
-const FILE_NAME = 'manjangilchi.png';
+const FILE_NAME = 'suljari.png';
 const FONT = "'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif";
 const MAX_ROWS = 20;
 
