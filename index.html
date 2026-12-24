@@ -78,10 +78,10 @@
           <input type="checkbox" role="switch" id="auto-count" aria-describedby="auto-count-help" />
         </label>
         <label class="row">
-          <span>내기 모드<small>몇 문제나 맞히는지 세어줘요</small></span>
-          <input type="checkbox" role="switch" id="bet" />
+          <span>점수 모드<small>끝나면 결과를 계산서로 보여줘요</small></span>
+          <input type="checkbox" role="switch" id="score-mode" />
         </label>
-        <div id="bet-counts" class="chips" role="radiogroup" aria-label="한 판 문제 수" hidden></div>
+        <div id="score-counts" class="chips" role="radiogroup" aria-label="한 판 문제 수" hidden></div>
       </fieldset>
 
       <div class="start-bar">
@@ -142,19 +142,22 @@
         <button id="exit">← 설정</button>
         <span id="category"></span>
         <button id="sound"></button>
+        <button id="share" hidden>결과 공유하기</button>
       </nav>
       <section id="stage">
         <p id="progress" hidden></p>
         <h2 id="question" aria-live="polite"></h2>
         <p id="signal" aria-live="assertive"></p>
-        <div id="receipt" hidden>
-          <h2>계산서</h2>
-          <div class="total">
-            <strong id="score"></strong>
-            <span id="score-label">만장일치</span>
-            <span id="stamp" hidden>만장일치</span>
+        <div id="printer" hidden>
+          <div id="receipt">
+            <h2>계산서</h2>
+            <div class="total">
+              <strong id="score"></strong>
+              <span id="score-label">만장일치</span>
+              <span id="stamp" hidden>만장일치</span>
+            </div>
+            <ul id="receipt-list" aria-label="문제별 결과"></ul>
           </div>
-          <ul id="receipt-list" aria-label="문제별 결과"></ul>
         </div>
       </section>
       <footer>

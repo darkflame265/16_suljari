@@ -30,10 +30,10 @@ describe('설정', () => {
     const s = restoreSettings({ mode: 'host', countdown: false, autoCount: true, categories: ['음식', '19금', '없음'] });
     expect(s).toMatchObject({ mode: 'host', autoCount: false, categories: ['음식'] });
   });
-  it('내기 모드 설정을 복원하고, 없는 문제 수는 기본값으로 바꾼다', () => {
-    expect(restoreSettings({ bet: true, betCount: 20 })).toMatchObject({ bet: true, betCount: 20 });
-    expect(restoreSettings({ bet: true, betCount: 0 })).toMatchObject({ bet: true, betCount: 0 });
-    expect(restoreSettings({ bet: true, betCount: 5 })).toMatchObject({ bet: true, betCount: 10 });
+  it('점수 모드 설정을 복원하고, 없는 문제 수는 기본값으로 바꾼다', () => {
+    expect(restoreSettings({ scoreMode: true, scoreCount: 20 })).toMatchObject({ scoreMode: true, scoreCount: 20 });
+    expect(restoreSettings({ scoreMode: true, scoreCount: 0 })).toMatchObject({ scoreMode: true, scoreCount: 0 });
+    expect(restoreSettings({ scoreMode: true, scoreCount: 5 })).toMatchObject({ scoreMode: true, scoreCount: 10 });
   });
   it('특수 유형은 단독으로만 선택된다', () => {
     expect(toggleCategory(['음식', '인물'], '둘 중 하나', true)).toEqual(['둘 중 하나']);
@@ -53,6 +53,18 @@ describe('설정', () => {
 });
 
 describe('덱', () => {
+  it('점수 모드는 답한 문제를 건너뛰고, 새 문제가 없으면 전에 나온 문제로 채운다', () => {
+    const d = new Deck(new Set(['가', '나', '다']));
+    const answered = new Map<string, boolean>();
+    let q = d.start(['가', '나', '다']) ?? d.refill([]);
+    while (q !== null && answered.size < 3) {
+      expect(answered.has(q)).toBe(false);
+      answered.set(q, true);
+      if (answered.size === 2) d.back(); // 되돌아가 고친 뒤에도 답한 문제는 다시 안 나온다.
+      q = d.nextUnanswered(answered);
+    }
+    expect(answered.size).toBe(3);
+  });
   it('중복 없이 모두 뽑고 끝나면 null', () => {
     const d = new Deck();
     const pool = poolOf(['음식']);

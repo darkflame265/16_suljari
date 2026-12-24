@@ -1,4 +1,5 @@
 import data from './questions.json';
+import { SCORE_COUNTS } from './deck';
 
 export { Deck } from './deck';
 
@@ -29,15 +30,12 @@ function normalize(selected: Category[]): Category[] {
   return general.length ? general : SPECIAL.filter((c) => selected.includes(c)).slice(0, 1);
 }
 
-/** 내기 모드에서 고를 수 있는 한 판의 문제 수. 0은 전부. 유형별 최소 문제 수(20개)를 넘기지 않는다. */
-export const BET_COUNTS = [10, 20, 0];
-
 export interface Settings {
   mode: Mode;
   countdown: boolean;
   autoCount: boolean;
-  bet: boolean;
-  betCount: number;
+  scoreMode: boolean;
+  scoreCount: number;
   sound: boolean;
   categories: Category[];
 }
@@ -51,8 +49,8 @@ export const modeDefaults = (mode: Mode) => ({
 
 export const defaultSettings = (): Settings => ({
   ...modeDefaults('nohost'),
-  bet: false,
-  betCount: 10,
+  scoreMode: false,
+  scoreCount: 10,
   sound: false,
   categories: [...GENERAL],
 });
@@ -70,8 +68,8 @@ export function restoreSettings(raw: unknown): Settings {
     mode,
     countdown,
     autoCount: countdown && bool(r.autoCount, false),
-    bet: bool(r.bet, false),
-    betCount: BET_COUNTS.includes(r.betCount as number) ? (r.betCount as number) : base.betCount,
+    scoreMode: bool(r.scoreMode, false),
+    scoreCount: SCORE_COUNTS.includes(r.scoreCount as number) ? (r.scoreCount as number) : base.scoreCount,
     sound: bool(r.sound, false),
     categories: categories.length ? categories : base.categories,
   };

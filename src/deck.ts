@@ -1,3 +1,6 @@
+/** 점수 모드에서 고를 수 있는 한 판의 문제 수. 0은 전부. 유형별 최소 문제 수(20개)를 넘기지 않는다. */
+export const SCORE_COUNTS = [10, 20, 0];
+
 /** 중복 없이 문제를 뽑고, 이전 문제로 돌아갈 수 있는 덱. */
 export class Deck {
   private pool: string[] = [];
@@ -54,6 +57,13 @@ export class Deck {
     if (this.current) used.add(this.current);
     this.pool.forEach((q) => used.has(q) || this.seen.delete(q));
     return this.next();
+  }
+
+  /** 점수 모드의 다음 문제. 이미 답한 문제는 건너뛰고, 새 문제가 없으면 전에 나온 문제로 채운다. */
+  nextUnanswered(answered: ReadonlyMap<string, unknown>) {
+    let q = this.next();
+    while (q !== null && answered.has(q)) q = this.next();
+    return q ?? this.refill(answered.keys());
   }
 
   reshuffle() {

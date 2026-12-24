@@ -367,6 +367,7 @@ nav {
 }
 /* 보조 버튼도 글자만 두지 않고 테두리와 배경으로 누를 수 있음을 보여준다. */
 nav button,
+#peek,
 .sub button {
   border: 2px solid var(--line);
   background: var(--panel);
@@ -384,7 +385,8 @@ nav button {
   font-weight: 700;
   color: var(--accent);
 }
-#sound {
+#sound,
+#share {
   grid-column: 3;
   justify-self: end;
 }
@@ -436,24 +438,39 @@ nav button {
   line-height: 1.2;
   color: var(--accent);
 }
-/* 내기 결과: 밝은 종이로 바꿔 게임 화면과 확실히 구분한다. */
+/* 점수 모드 결과: 밝은 종이로 바꿔 게임 화면과 확실히 구분한다. */
+/* 계산서가 나오는 출력구. 출력구 위쪽으로 나간 종이는 보이지 않는다. */
+#printer {
+  position: relative;
+  width: min(100% + 16px, 396px);
+  margin: 0 -8px;
+  padding: 5px 8px 0;
+  overflow: hidden;
+}
+#printer::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 10px;
+  border-radius: 5px;
+  background: #061a12;
+  box-shadow: 0 3px 6px #0005;
+}
 #receipt {
   --dash: 2px dashed #b9ad92;
-  width: min(100%, 380px);
   padding: 20px 20px 30px;
   background: var(--text);
   color: #1d2b24;
   /* 아래쪽을 뜯긴 종이처럼 지그재그로 자른다. */
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
   clip-path: inset(0 0 1px); /* 지그재그 끝에 남는 가는 줄을 없앤다. */
-  animation: print 0.9s steps(14) both;
+  animation: print 1.3s cubic-bezier(0.3, 0.5, 0.25, 1) both;
+  will-change: transform;
 }
 @keyframes print {
   from {
-    clip-path: inset(0 0 100%);
-  }
-  to {
-    clip-path: inset(0 0 1px);
+    transform: translateY(-101%);
   }
 }
 #receipt h2 {
@@ -489,7 +506,7 @@ nav button {
   font-weight: 900;
   color: #c8321f;
   transform: rotate(-6deg);
-  animation: stamp 0.25s 1.1s ease-in both;
+  animation: stamp 0.25s 1.4s ease-in both;
 }
 @keyframes stamp {
   from {
@@ -498,7 +515,7 @@ nav button {
   }
 }
 #receipt-list {
-  max-height: max(110px, 100dvh - 460px);
+  max-height: max(100px, 100dvh - 466px);
   padding: 8px 0 0;
   overflow-y: auto;
   scrollbar-width: none;
