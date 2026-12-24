@@ -65,7 +65,7 @@
 
 ## 개발 정보
 
-Vite와 TypeScript로 만든 정적 사이트입니다. 서버와 데이터베이스 없이 Cloudflare Pages에서 운영합니다.
+Vite와 TypeScript로 만든 정적 사이트입니다. 데이터베이스 없이 Cloudflare Pages에서 운영하고, 건의하기 전송만 Pages Functions를 씁니다.
 
 ```bash
 npm install
@@ -86,6 +86,9 @@ npm run build  # 빌드
 | `src/ieomalhagi.ts` | 이어말하기 화면 동작 |
 | `src/liar-round.ts` | 라이어 뽑기 규칙 |
 | `src/liar.ts` | 라이어 게임 화면 동작 |
+| `src/feedback.ts` | 건의하기 화면 동작 |
+| `src/feedback-form.ts` | 건의하기 입력 규칙 (화면과 서버 공용) |
+| `functions/api/feedback.ts` | 건의를 메일로 보내는 서버 기능 |
 | `privacy/index.html` | 개인정보처리방침 |
 | `old-site/_redirects` | 예전 주소를 새 주소로 넘기는 규칙 |
 | `AGENTS.md` | 문제 작성 규칙 |

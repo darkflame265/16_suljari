@@ -81,5 +81,5 @@ if (location.hostname === 'suljari.pages.dev') {
 
 export default defineConfig({
   plugins: [examples(), siteVerification(), analytics()],
-  build: { rolldownOptions: { input: ['index.html', 'manjangilchi/index.html', 'ieomalhagi/index.html', 'liar/index.html', 'privacy/index.html'] } },
+  build: { rolldownOptions: { input: ['index.html', 'manjangilchi/index.html', 'ieomalhagi/index.html', 'liar/index.html', 'privacy/index.html', 'feedback/index.html'] } },
 });

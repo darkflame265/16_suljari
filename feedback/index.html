@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>건의하기 | 술자리 게임</title>
+    <meta name="theme-color" content="#0d2b20" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="home" class="feedback">
+      <ul class="games" aria-label="게임 이동">
+        <li><a href="/">← 술자리 게임</a></li>
+      </ul>
+      <header>
+        <h1>건의하기</h1>
+        <p>넣고 싶은 문제나 불편한 점을 알려주세요</p>
+      </header>
+
+      <form id="form">
+        <fieldset>
+          <legend>유형</legend>
+          <div id="types" class="chips two"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>게임<small>선택</small></legend>
+          <div id="games" class="chips"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><label for="message">내용</label></legend>
+          <textarea id="message" rows="6" required aria-describedby="length"></textarea>
+          <p id="length" class="hint"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend><label for="email">답장 받을 이메일</label><small>선택</small></legend>
+          <input id="email" type="email" autocomplete="email" placeholder="답장이 필요할 때만 적어주세요" />
+          <p class="hint">건의를 확인하고 답장하는 데만 쓰고 1년 안에 지워요. <a href="/privacy/" target="_blank">개인정보처리방침</a></p>
+        </fieldset>
+
+        <div id="bot-check"></div>
+        <p id="error" role="alert"></p>
+        <button id="send" class="primary">보내기</button>
+      </form>
+
+      <section id="done" tabindex="-1" hidden>
+        <h2>잘 받았어요!</h2>
+        <p>소중한 의견 고마워요. 하나씩 읽어볼게요.</p>
+        <button id="more" class="primary">하나 더 보내기</button>
+      </section>
+    </main>
+
+    <noscript>건의를 보내려면 JavaScript를 켜주세요.</noscript>
+    <script type="module" src="/src/feedback.ts"></script>
+  </body>
+</html>
