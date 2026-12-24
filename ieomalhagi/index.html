@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>이어말하기 게임 | 네글자 이어말하기 제시어, 술자리 게임</title>
+    <meta name="description" content="앞 두 글자를 듣고 뒷말을 잇는 이어말하기 게임! 네글자 이어말하기 제시어 %IEO_COUNT%개와 정답을 설치와 로그인 없이 술자리와 MT에서 무료로 바로 하세요." />
+    <meta name="theme-color" content="#0d2b20" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="이어말하기 게임" />
+    <meta property="og:description" content="롯데! 하면 월드! 3초 안에 뒷말을 이으면 성공." />
+    <meta property="og:url" content="https://manjangilchi.pages.dev/ieomalhagi/" />
+    <meta property="og:image" content="https://manjangilchi.pages.dev/og-ieomalhagi.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://manjangilchi.pages.dev/ieomalhagi/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "이어말하기 게임",
+        "url": "https://manjangilchi.pages.dev/ieomalhagi/",
+        "alternateName": ["네글자 이어말하기", "네글자 게임"],
+        "description": "앞 두 글자를 듣고 뒷말을 잇는 이어말하기 게임! 네글자 이어말하기 제시어 %IEO_COUNT%개와 정답을 설치와 로그인 없이 술자리와 MT에서 무료로 바로 하세요.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+      }
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="home">
+      <ul class="games" aria-label="게임 고르기">
+        <li><a href="/">만장일치</a></li>
+        <li><a href="/ieomalhagi/" aria-current="page">이어말하기</a></li>
+      </ul>
+      <header>
+        <h1>이어말하기</h1>
+        <p>롯데! 하면 월드! 3초 안에 뒷말을 이으면 성공</p>
+      </header>
+
+      <fieldset class="modes">
+        <legend>진행 방식</legend>
+        <div>
+          <label class="card">
+            <input type="radio" name="mode" value="host" />
+            <strong>사회자 있음</strong>
+            <span>한 명이 읽고 판정해요</span>
+          </label>
+          <label class="card">
+            <input type="radio" name="mode" value="nohost" />
+            <strong>사회자 없음</strong>
+            <span>화면이 3초를 세어줘요</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset id="category-section">
+        <legend>문제 유형<small>1개 이상 골라주세요</small></legend>
+        <label class="row"><span>전체</span><input type="checkbox" id="all" /></label>
+        <div id="categories"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>설정</legend>
+        <label class="row">
+          <span>정답 항상 보기<small id="always-help"></small></span>
+          <input type="checkbox" role="switch" id="always" aria-describedby="always-help" />
+        </label>
+      </fieldset>
+
+      <div class="start-bar">
+        <button id="start" class="primary"></button>
+      </div>
+    </main>
+
+    <article id="about">
+      <h2>이어말하기 게임이란?</h2>
+      <p>사회자가 네 글자 중 앞 두 글자를 말하면, 지목받은 사람이 바로 뒤 두 글자를 이어 말하는 게임이에요. "이구" 하면 "아나", "롯데" 하면 "월드"처럼요. 네글자 이어말하기 게임이라고도 하고, 준비물이 없어서 술자리, MT, 모임에서 바로 할 수 있어요.</p>
+
+      <h2>게임 방법</h2>
+      <ol>
+        <li>사회자를 한 명 정하고 문제 유형을 골라 시작해요.</li>
+        <li>사회자가 화면의 앞말을 외치면서 한 명을 가리켜요.</li>
+        <li>지목받은 사람은 3초 안에 뒷말을 이어 말해요.</li>
+        <li>정답 보기를 눌러 확인하고 다음 문제로 넘어가요.</li>
+      </ol>
+
+      <h2>규칙</h2>
+      <ul>
+        <li>화면의 정답에 없어도 말이 되면 정답이에요. "롯데"에 "타워"라고 해도 맞아요.</li>
+        <li>3초가 지나거나 말을 더듬으면 실패로 해요.</li>
+        <li>애매한 답은 사회자가 정하고, 사회자가 없으면 다수결로 정해요.</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+      <h3>몇 명이서 할 수 있나요?</h3>
+      <p>두 명부터 할 수 있어요. 한 명이 사회자를 맡고 나머지가 답하면 돼요.</p>
+      <h3>사회자 없이도 할 수 있나요?</h3>
+      <p>네. 사회자 없음을 고르면 화면이 3초를 세고 정답을 보여줘요. 돌아가면서 한 명씩 답하면 돼요.</p>
+      <h3>팀전으로 할 수 있나요?</h3>
+      <p>네. 팀원이 한 명씩 차례로 답하고, 모두 성공하면 이기는 방식으로 하면 돼요.</p>
+      <h3>설치나 로그인이 필요한가요?</h3>
+      <p>아니요. 휴대폰이나 컴퓨터 브라우저에서 무료로 바로 할 수 있어요.</p>
+
+      <h2>다른 술자리 게임</h2>
+      <p><a href="/">만장일치 게임</a>: 질문 하나에 모두 동시에 같은 답을 외치면 성공하는 게임이에요.</p>
+
+      <h2>네글자 이어말하기 제시어 예시</h2>
+      <p>제시어는 모두 %IEO_COUNT%개이고, 게임에서는 무작위로 나와요.</p>
+      <!--ieo-examples-->
+    </article>
+
+    <main id="game" hidden>
+      <nav>
+        <button id="exit">← 설정</button>
+        <span id="category"></span>
+        <button id="sound"></button>
+      </nav>
+      <section id="stage">
+        <h2 id="question" class="word" aria-live="polite"></h2>
+        <p id="signal" aria-live="assertive"></p>
+        <p id="note" hidden>말이 되면 다른 답도 정답!</p>
+      </section>
+      <footer>
+        <button id="primary" class="primary"></button>
+        <div class="sub">
+          <button id="back">이전 문제</button>
+          <button id="skip">다른 문제</button>
+        </div>
+      </footer>
+    </main>
+
+    <noscript>이 게임을 하려면 JavaScript를 켜주세요.</noscript>
+    <script type="module" src="/src/ieomalhagi.ts"></script>
+  </body>
+</html>

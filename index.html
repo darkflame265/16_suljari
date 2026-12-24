@@ -36,6 +36,10 @@
   </head>
   <body>
     <main id="home">
+      <ul class="games" aria-label="게임 고르기">
+        <li><a href="/" aria-current="page">만장일치</a></li>
+        <li><a href="/ieomalhagi/">이어말하기</a></li>
+      </ul>
       <header>
         <h1>만장일치</h1>
         <p>하나, 둘, 셋! 모두 같은 답을 외치면 성공</p>
@@ -74,9 +78,10 @@
           <input type="checkbox" role="switch" id="auto-count" aria-describedby="auto-count-help" />
         </label>
         <label class="row">
-          <span>자동으로 다음 문제<small id="auto-help"></small></span>
-          <input type="checkbox" role="switch" id="auto" aria-describedby="auto-help" />
+          <span>내기 모드<small>몇 문제나 맞히는지 세어줘요</small></span>
+          <input type="checkbox" role="switch" id="bet" />
         </label>
+        <div id="bet-counts" class="chips" role="radiogroup" aria-label="한 판 문제 수" hidden></div>
       </fieldset>
 
       <div class="start-bar">
@@ -124,6 +129,9 @@
       <!-- 광고 자리 2 -->
       <div class="ad"></div>
 
+      <h2>다른 술자리 게임</h2>
+      <p><a href="/ieomalhagi/">이어말하기 게임</a>: 앞 두 글자를 듣고 3초 안에 뒷말을 잇는 네글자 게임이에요.</p>
+
       <h2>만장일치 게임 질문 예시</h2>
       <p>질문은 모두 %QUESTION_COUNT%개이고, 게임에서는 무작위로 나와요.</p>
       <!--question-examples-->
@@ -136,16 +144,31 @@
         <button id="sound"></button>
       </nav>
       <section id="stage">
+        <p id="progress" hidden></p>
         <h2 id="question" aria-live="polite"></h2>
         <p id="signal" aria-live="assertive"></p>
+        <div id="receipt" hidden>
+          <h2>계산서</h2>
+          <div class="total">
+            <strong id="score"></strong>
+            <span id="score-label">만장일치</span>
+            <span id="stamp" hidden>만장일치</span>
+          </div>
+          <ul id="receipt-list" aria-label="문제별 결과"></ul>
+        </div>
       </section>
       <footer>
         <div id="auto-bar" hidden><p></p><i></i></div>
         <button id="primary" class="primary"></button>
+        <div id="verdict" hidden>
+          <button id="fail" class="primary">실패</button>
+          <button id="success" class="primary">성공</button>
+        </div>
         <div class="sub">
           <button id="back">이전 문제</button>
           <button id="skip">다른 문제</button>
           <button id="again">한 번 더 세기</button>
+          <button id="to-home">설정으로</button>
         </div>
       </footer>
     </main>

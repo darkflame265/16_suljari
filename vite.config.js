@@ -1,9 +1,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import questions from './src/questions.json' with { type: 'json' };
+import words from './src/ieomalhagi.json' with { type: 'json' };
 
 const EXAMPLES = 6;
 const categories = Object.entries(questions);
+const IEO_EXAMPLES = 10;
+const ieoCategories = Object.entries(words).map(([name, list]) => [name, Object.entries(list)]);
 
 /** 검색 로봇도 읽을 수 있게 questions.json의 예시 질문을 HTML에 넣는다. */
 const examples = () => ({
@@ -19,6 +22,19 @@ const examples = () => ({
               `<h3>${category}</h3><ul>${list
                 .slice(0, EXAMPLES)
                 .map((q) => `<li>${q}</li>`)
+                .join('')}</ul>`,
+          )
+          .join('\n'),
+      )
+      .replaceAll('%IEO_COUNT%', String(ieoCategories.flatMap(([, list]) => list).length))
+      .replace(
+        '<!--ieo-examples-->',
+        ieoCategories
+          .map(
+            ([category, list]) =>
+              `<h3>${category}</h3><ul>${list
+                .slice(0, IEO_EXAMPLES)
+                .map(([word, answers]) => `<li>${word} → ${answers.join(', ')}</li>`)
                 .join('')}</ul>`,
           )
           .join('\n'),
@@ -43,4 +59,7 @@ const siteVerification = () => ({
   },
 });
 
-export default defineConfig({ plugins: [examples(), siteVerification()] });
+export default defineConfig({
+  plugins: [examples(), siteVerification()],
+  build: { rolldownOptions: { input: ['index.html', 'ieomalhagi/index.html'] } },
+});

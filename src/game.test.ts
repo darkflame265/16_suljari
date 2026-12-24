@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, CATEGORY_GROUPS, Deck, QUESTIONS, defaultSettings, modeDefaults, poolOf, restoreSettings, toggleCategory } from './game';
+import { CATEGORIES, CATEGORY_GROUPS, GENERAL, Deck, QUESTIONS, defaultSettings, modeDefaults, poolOf, restoreSettings, toggleCategory } from './game';
 
 describe('문제 데이터', () => {
   it('유형마다 20개 이상이고 전체에 중복이 없다', () => {
@@ -11,9 +11,10 @@ describe('문제 데이터', () => {
     const bad = Object.values(QUESTIONS).flat().filter((q) => /[?？()]|제외|(하면|다면|은|는)$/.test(q));
     expect(bad).toEqual([]);
   });
-  it('유형은 9개이고 기본으로는 아무것도 고르지 않는다', () => {
+  it('유형은 9개이고 기본으로는 일반 유형을 모두 고른다', () => {
     expect(CATEGORIES).toHaveLength(9);
-    expect(defaultSettings().categories).toEqual([]);
+    expect(defaultSettings().categories).toEqual(GENERAL);
+    expect(restoreSettings({ categories: [] }).categories).toEqual(GENERAL);
   });
   it('시작 화면의 묶음에 모든 유형이 한 번씩 들어간다', () => {
     expect(CATEGORY_GROUPS.flatMap((g) => g.categories).sort()).toEqual([...CATEGORIES].sort());
@@ -22,12 +23,17 @@ describe('문제 데이터', () => {
 
 describe('설정', () => {
   it('모드별 기본값', () => {
-    expect(modeDefaults('host')).toMatchObject({ countdown: false, autoCount: false, autoNext: false });
-    expect(modeDefaults('nohost')).toMatchObject({ countdown: true, autoCount: false, autoNext: false });
+    expect(modeDefaults('host')).toMatchObject({ countdown: false, autoCount: false });
+    expect(modeDefaults('nohost')).toMatchObject({ countdown: true, autoCount: false });
   });
-  it('저장값을 복원하되 없어진 유형은 버리고, 카운트다운이 꺼졌으면 자동 기능도 끈다', () => {
-    const s = restoreSettings({ mode: 'host', countdown: false, autoCount: true, autoNext: true, categories: ['음식', '19금', '없음'] });
-    expect(s).toMatchObject({ mode: 'host', autoCount: false, autoNext: false, categories: ['음식'] });
+  it('저장값을 복원하되 없어진 유형은 버리고, 카운트다운이 꺼졌으면 자동 카운트다운도 끈다', () => {
+    const s = restoreSettings({ mode: 'host', countdown: false, autoCount: true, categories: ['음식', '19금', '없음'] });
+    expect(s).toMatchObject({ mode: 'host', autoCount: false, categories: ['음식'] });
+  });
+  it('내기 모드 설정을 복원하고, 없는 문제 수는 기본값으로 바꾼다', () => {
+    expect(restoreSettings({ bet: true, betCount: 20 })).toMatchObject({ bet: true, betCount: 20 });
+    expect(restoreSettings({ bet: true, betCount: 0 })).toMatchObject({ bet: true, betCount: 0 });
+    expect(restoreSettings({ bet: true, betCount: 5 })).toMatchObject({ bet: true, betCount: 10 });
   });
   it('특수 유형은 단독으로만 선택된다', () => {
     expect(toggleCategory(['음식', '인물'], '둘 중 하나', true)).toEqual(['둘 중 하나']);
@@ -70,6 +76,17 @@ describe('덱', () => {
     const d = new Deck();
     expect(d.start(['a', 'b'], 'b')).toBe('b');
     expect(d.start(['c'], 'b')).toBe('c');
+  });
+  it('새 문제가 떨어지면 이번 판에 답한 문제와 방금 본 문제를 빼고 채운다', () => {
+    const d = new Deck(new Set(['x', 'a', 'b']));
+    d.start(['a', 'b', 'c', 'd']);
+    d.next();
+    expect(d.next()).toBeNull();
+    const last = d.current!;
+    const answered = last === 'c' ? 'd' : 'c';
+    const more = [d.refill([answered]), d.next()];
+    expect(more.sort()).toEqual(['a', 'b']);
+    expect(d.seen.has('x')).toBe(true);
   });
   it('다시 섞기는 다른 유형의 기록을 지우지 않는다', () => {
     const d = new Deck(new Set(['x', 'a']));

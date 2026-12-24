@@ -1,5 +1,7 @@
 import data from './questions.json';
 
+export { Deck } from './deck';
+
 export type Category = keyof typeof data;
 export type Mode = 'host' | 'nohost';
 
@@ -27,11 +29,15 @@ function normalize(selected: Category[]): Category[] {
   return general.length ? general : SPECIAL.filter((c) => selected.includes(c)).slice(0, 1);
 }
 
+/** 내기 모드에서 고를 수 있는 한 판의 문제 수. 0은 전부. 유형별 최소 문제 수(20개)를 넘기지 않는다. */
+export const BET_COUNTS = [10, 20, 0];
+
 export interface Settings {
   mode: Mode;
   countdown: boolean;
   autoCount: boolean;
-  autoNext: boolean;
+  bet: boolean;
+  betCount: number;
   sound: boolean;
   categories: Category[];
 }
@@ -41,32 +47,33 @@ export const modeDefaults = (mode: Mode) => ({
   mode,
   countdown: mode === 'nohost',
   autoCount: false,
-  autoNext: false,
 });
 
 export const defaultSettings = (): Settings => ({
   ...modeDefaults('nohost'),
+  bet: false,
+  betCount: 10,
   sound: false,
-  categories: [],
+  categories: [...GENERAL],
 });
 
-/** 저장된 값을 검증한다. 없어진 유형은 버린다. */
+/** 저장된 값을 검증한다. 없어진 유형은 버리고, 남은 유형이 없으면 바로 시작할 수 있게 기본값을 쓴다. */
 export function restoreSettings(raw: unknown): Settings {
   const base = defaultSettings();
   if (!raw || typeof raw !== 'object') return base;
   const r = raw as Partial<Settings>;
   const mode: Mode = r.mode === 'host' ? 'host' : 'nohost';
   const bool = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback);
+  const categories = Array.isArray(r.categories) ? normalize(r.categories) : [];
   const countdown = bool(r.countdown, modeDefaults(mode).countdown);
   return {
     mode,
     countdown,
     autoCount: countdown && bool(r.autoCount, false),
-    autoNext: countdown && bool(r.autoNext, false),
+    bet: bool(r.bet, false),
+    betCount: BET_COUNTS.includes(r.betCount as number) ? (r.betCount as number) : base.betCount,
     sound: bool(r.sound, false),
-    categories: Array.isArray(r.categories)
-      ? normalize(r.categories)
-      : base.categories,
+    categories: categories.length ? categories : base.categories,
   };
 }
 
@@ -74,59 +81,3 @@ export const poolOf = (categories: Category[]) => categories.flatMap((c) => QUES
 
 export const categoryOf = (question: string) =>
   (Object.keys(QUESTIONS) as Category[]).find((c) => QUESTIONS[c].includes(question));
-
-/** 중복 없이 문제를 뽑고, 이전 문제로 돌아갈 수 있는 덱. */
-export class Deck {
-  private pool: string[] = [];
-  private history: string[] = [];
-  private pos = -1;
-
-  constructor(
-    public seen: Set<string> = new Set(),
-    private random: () => number = Math.random,
-  ) {}
-
-  get current(): string | null {
-    return this.history[this.pos] ?? null;
-  }
-
-  get canGoBack() {
-    return this.pos > 0;
-  }
-
-  /** 아직 풀지 않은 `resume` 문제가 새 범위에도 있으면 그 문제부터 이어간다. */
-  start(pool: string[], resume: string | null = null) {
-    this.pool = pool;
-    this.history = [];
-    this.pos = -1;
-    if (resume && pool.includes(resume)) {
-      this.seen.add(resume);
-      this.history = [resume];
-      this.pos = 0;
-      return resume;
-    }
-    return this.next();
-  }
-
-  /** 남은 문제가 없으면 null을 돌려주고 현재 위치는 그대로 둔다. */
-  next(): string | null {
-    if (this.pos < this.history.length - 1) return this.history[++this.pos];
-    const left = this.pool.filter((q) => !this.seen.has(q));
-    if (!left.length) return null;
-    const q = left[Math.floor(this.random() * left.length)];
-    this.seen.add(q);
-    this.history.push(q);
-    this.pos = this.history.length - 1;
-    return q;
-  }
-
-  back() {
-    if (this.canGoBack) this.pos--;
-    return this.current;
-  }
-
-  reshuffle() {
-    this.pool.forEach((q) => this.seen.delete(q));
-    return this.start(this.pool);
-  }
-}
