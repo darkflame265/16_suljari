@@ -161,7 +161,7 @@ function renderGame() {
       rows: [...results].map(([text, success]) => ({ text, success })),
       perfect: isPerfect(),
       game: '만장일치 게임',
-      url: 'manjangilchi.pages.dev',
+      url: 'suljari.pages.dev/manjangilchi',
     });
   }
   $('question').textContent = phase === 'done' ? '준비한 문제를 다 풀었어요!' : q;

@@ -61,5 +61,5 @@ const siteVerification = () => ({
 
 export default defineConfig({
   plugins: [examples(), siteVerification()],
-  build: { rolldownOptions: { input: ['index.html', 'ieomalhagi/index.html'] } },
+  build: { rolldownOptions: { input: ['index.html', 'manjangilchi/index.html', 'ieomalhagi/index.html'] } },
 });

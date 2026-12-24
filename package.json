@@ -7,7 +7,7 @@
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "deploy": "node -e \"require('fs').accessSync('private/head.html')\" && npm test && npm run build && npx --yes wrangler pages deploy dist --project-name manjangilchi --branch main",
+    "deploy": "node -e \"require('fs').accessSync('private/head.html')\" && npm test && npm run build && npx --yes wrangler pages deploy dist --project-name suljari --branch main",
     "test": "vitest run"
   },
   "devDependencies": {

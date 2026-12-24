@@ -1,0 +1,4 @@
+# 예전 주소 manjangilchi.pages.dev를 새 주소로 넘긴다. 예전 첫 화면은 만장일치였다.
+/ https://suljari.pages.dev/manjangilchi/ 301
+/index.html https://suljari.pages.dev/manjangilchi/ 301
+/* https://suljari.pages.dev/:splat 301

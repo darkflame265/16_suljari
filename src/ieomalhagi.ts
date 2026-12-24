@@ -132,7 +132,7 @@ function renderGame() {
       rows: [...results].map(([w, success]) => ({ text: `${w} → ${ANSWERS[w][0]}`, success })),
       perfect: stoppedAt === null && [...results.values()].every(Boolean),
       game: '이어말하기 게임',
-      url: 'manjangilchi.pages.dev/ieomalhagi',
+      url: 'suljari.pages.dev/ieomalhagi',
     });
   }
   $('progress').hidden = !scoreMode || phase === 'done';
