@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>라이어 게임 | 라이어 게임 제시어 %LIAR_COUNT%개, 술자리 게임</title>
+    <meta name="description" content="제시어를 모르는 라이어를 찾는 라이어 게임! 라이어 게임 제시어 %LIAR_COUNT%개로 휴대폰 한 대만 돌려가며 설치와 로그인 없이 술자리와 MT에서 무료로 바로 하세요." />
+    <meta name="theme-color" content="#0d2b20" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="술자리 게임" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="라이어 게임" />
+    <meta property="og:description" content="휴대폰 한 대로 바로! 제시어를 모르는 라이어 한 명을 찾아보세요." />
+    <meta property="og:url" content="https://suljari.pages.dev/liar/" />
+    <meta property="og:image" content="https://suljari.pages.dev/og-liar.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://suljari.pages.dev/liar/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "라이어 게임",
+        "url": "https://suljari.pages.dev/liar/",
+        "alternateName": ["라이어게임", "바보 라이어 게임"],
+        "description": "제시어를 모르는 라이어를 찾는 라이어 게임! 라이어 게임 제시어 %LIAR_COUNT%개로 휴대폰 한 대만 돌려가며 설치와 로그인 없이 술자리와 MT에서 무료로 바로 하세요.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+      }
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="home">
+      <ul class="games" aria-label="게임 이동">
+        <li><a href="/">술자리 게임</a></li>
+        <li><a href="/manjangilchi/">만장일치</a></li>
+        <li><a href="/ieomalhagi/">이어말하기</a></li>
+        <li><a href="/liar/" aria-current="page">라이어</a></li>
+      </ul>
+      <header>
+        <h1>라이어 게임</h1>
+        <p>제시어를 모르는 라이어 한 명을 찾아라</p>
+      </header>
+
+      <fieldset>
+        <legend>인원</legend>
+        <div class="stepper">
+          <button id="fewer" aria-label="한 명 줄이기">−</button>
+          <output id="players" aria-live="polite"></output>
+          <button id="more" aria-label="한 명 늘리기">+</button>
+        </div>
+      </fieldset>
+
+      <fieldset id="category-section">
+        <legend>주제<small>1개 이상 골라주세요</small></legend>
+        <label class="row"><span>전체</span><input type="checkbox" id="all" /></label>
+        <div id="categories"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>설정</legend>
+        <label class="row">
+          <span>바보 라이어<small>라이어에게 다른 단어가 나와서, 라이어도 자기가 라이어인 줄 몰라요</small></span>
+          <input type="checkbox" role="switch" id="fool" />
+        </label>
+      </fieldset>
+
+      <div class="start-bar">
+        <button id="start" class="primary"></button>
+      </div>
+    </main>
+
+    <article id="about">
+      <h2>라이어 게임이란?</h2>
+      <p>모두 같은 제시어를 보지만 라이어 한 명만 제시어를 몰라요. 돌아가면서 제시어를 한마디씩 설명하고, 누가 라이어인지 찾아내는 심리 게임이에요. 휴대폰 한 대만 돌려보면 되고 준비물이 없어서 술자리, MT, 모임에서 바로 할 수 있어요.</p>
+
+      <h2>게임 방법</h2>
+      <ol>
+        <li>인원과 주제를 고르고 시작해요.</li>
+        <li>휴대폰을 차례로 돌리며 각자 제시어를 몰래 확인해요. 버튼을 누르고 있는 동안만 보여요.</li>
+        <li>화면에 나온 사람부터 돌아가면서 제시어를 한마디씩 설명해요.</li>
+        <li>3, 2, 1을 센 뒤 라이어 같은 사람을 동시에 가리켜요.</li>
+        <li>라이어를 공개해요. 잡힌 라이어는 제시어를 맞힐 마지막 기회가 있어요.</li>
+      </ol>
+
+      <h2>규칙</h2>
+      <ul>
+        <li>제시어를 그대로 말하면 안 돼요. 너무 자세히 설명하면 라이어가 눈치채요.</li>
+        <li>가장 많이 지목된 사람이 라이어가 아니면 라이어가 이겨요.</li>
+        <li>라이어가 잡혀도 제시어를 맞히면 라이어가 이겨요.</li>
+        <li>표가 같으면 한마디씩 더 설명하고 다시 지목해요.</li>
+      </ul>
+
+      <h2>바보 라이어 게임이란?</h2>
+      <p>라이어에게 "당신은 라이어"라고 알려주는 대신 같은 주제의 다른 단어를 보여주는 방식이에요. 모두 "치킨"을 볼 때 라이어만 "피자"를 보는 식이라, 라이어도 자기가 라이어인 줄 몰라요. 설정에서 바보 라이어를 켜면 돼요.</p>
+
+      <h2>자주 묻는 질문</h2>
+      <h3>몇 명이서 할 수 있나요?</h3>
+      <p>세 명부터 열두 명까지 할 수 있어요. 네 명에서 여덟 명 정도가 가장 재미있어요.</p>
+      <h3>사회자가 필요한가요?</h3>
+      <p>아니요. 화면이 라이어를 뽑고 진행도 알려줘서 모두 함께 할 수 있어요.</p>
+      <h3>휴대폰이 한 대만 있어도 되나요?</h3>
+      <p>네. 한 대를 돌려가며 제시어를 확인해요.</p>
+      <h3>설치나 로그인이 필요한가요?</h3>
+      <p>아니요. 휴대폰이나 컴퓨터 브라우저에서 무료로 바로 할 수 있어요.</p>
+
+      <h2>다른 술자리 게임</h2>
+      <p><a href="/manjangilchi/">만장일치 게임</a>: 질문 하나에 모두 동시에 같은 답을 외치면 성공하는 게임이에요.</p>
+      <p><a href="/ieomalhagi/">이어말하기 게임</a>: 앞 두 글자를 듣고 3초 안에 뒷말을 잇는 네글자 게임이에요.</p>
+
+      <h2>라이어 게임 제시어 예시</h2>
+      <p>제시어는 모두 %LIAR_COUNT%개이고, 게임에서는 무작위로 나와요.</p>
+      <!--liar-examples-->
+      <p class="privacy"><a href="/privacy/">개인정보처리방침</a></p>
+    </article>
+
+    <main id="game" hidden>
+      <nav>
+        <button id="exit">← 설정</button>
+        <span id="category"></span>
+        <button id="sound"></button>
+      </nav>
+      <section id="stage">
+        <h2 id="question" aria-live="polite"></h2>
+        <div id="secret"></div>
+        <p id="signal"></p>
+        <p id="note" hidden></p>
+      </section>
+      <footer>
+        <button id="hold" class="primary"></button>
+        <button id="primary" class="primary"></button>
+        <div id="sub" class="sub">
+          <button id="revote">다시 지목하기</button>
+          <button id="to-home">설정으로</button>
+        </div>
+      </footer>
+      <dialog id="leave" aria-labelledby="leave-title">
+        <h2 id="leave-title">게임을 그만할까요?</h2>
+        <p>이번 판은 사라져요</p>
+        <div>
+          <button id="leave-yes">그만하기</button>
+          <button id="leave-no" autofocus>계속하기</button>
+        </div>
+      </dialog>
+    </main>
+
+    <noscript>이 게임을 하려면 JavaScript를 켜주세요.</noscript>
+    <script type="module" src="/src/liar.ts"></script>
+  </body>
+</html>

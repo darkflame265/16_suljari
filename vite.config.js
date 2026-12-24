@@ -2,11 +2,15 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import questions from './src/questions.json' with { type: 'json' };
 import words from './src/ieomalhagi.json' with { type: 'json' };
+import liarWords from './src/liar.json' with { type: 'json' };
 
 const EXAMPLES = 6;
 const categories = Object.entries(questions);
 const IEO_EXAMPLES = 10;
 const ieoCategories = Object.entries(words).map(([name, list]) => [name, Object.entries(list)]);
+
+const LIAR_EXAMPLES = 10;
+const liarCategories = Object.entries(liarWords);
 
 const countOf = (groups) => String(groups.flatMap(([, list]) => list).length);
 const listOf = (groups, max, format) =>
@@ -17,13 +21,15 @@ const listOf = (groups, max, format) =>
     })
     .join('\n');
 
-/** 검색 로봇도 읽을 수 있게 두 게임의 예시와 문제 수를 HTML에 넣는다. */
+/** 검색 로봇도 읽을 수 있게 게임들의 예시와 문제 수를 HTML에 넣는다. */
 const examples = () => ({
   name: 'question-examples',
   transformIndexHtml: (html) =>
     html
       .replaceAll('%QUESTION_COUNT%', countOf(categories))
       .replace('<!--question-examples-->', listOf(categories, EXAMPLES, (q) => q))
+      .replaceAll('%LIAR_COUNT%', countOf(liarCategories))
+      .replace('<!--liar-examples-->', listOf(liarCategories, LIAR_EXAMPLES, (word) => word))
       .replaceAll('%IEO_COUNT%', countOf(ieoCategories))
       .replace(
         '<!--ieo-examples-->',
@@ -75,5 +81,5 @@ if (location.hostname === 'suljari.pages.dev') {
 
 export default defineConfig({
   plugins: [examples(), siteVerification(), analytics()],
-  build: { rolldownOptions: { input: ['index.html', 'manjangilchi/index.html', 'ieomalhagi/index.html', 'privacy/index.html'] } },
+  build: { rolldownOptions: { input: ['index.html', 'manjangilchi/index.html', 'ieomalhagi/index.html', 'liar/index.html', 'privacy/index.html'] } },
 });

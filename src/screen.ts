@@ -1,4 +1,4 @@
-/** 두 게임의 시작 화면과 화면 전환에서 똑같이 쓰는 동작 */
+/** 게임들의 시작 화면과 화면 전환에서 똑같이 쓰는 동작 */
 import { $, allowSleep, button, input, keepAwake } from './browser';
 import { SCORE_COUNTS } from './deck';
 
@@ -33,14 +33,15 @@ export function setupScoreMode(settings: ScoreSettings, onChange: () => void) {
   };
 }
 
+/** 시작 버튼에 문구를 넣는다. `label`이 없으면 `missing`을 골라야 한다고 알린다. */
+export function setStart(label: string | null, missing: string) {
+  button('start').classList.toggle('blocked', !label);
+  button('start').innerHTML = label ?? `아직 시작할 수 없어요<small>${missing} 1개 이상 골라주세요</small>`;
+}
+
 /** `total`은 고른 유형의 전체 문제 수, `round`는 점수 모드 한 판의 문제 수 */
 export function renderStart(total: number, scoreMode: boolean, round: number) {
-  button('start').classList.toggle('blocked', !total);
-  button('start').innerHTML = !total
-    ? '아직 시작할 수 없어요<small>문제 유형을 1개 이상 골라주세요</small>'
-    : scoreMode
-      ? `${round}문제 도전 시작`
-      : `${total}문제로 시작`;
+  setStart(total ? (scoreMode ? `${round}문제 도전 시작` : `${total}문제로 시작`) : null, '문제 유형을');
 }
 
 /** 지금 문제가 이번 판의 몇 번째인지. 이미 답한 문제로 돌아가면 그때의 순서를 보여준다. */
@@ -62,7 +63,7 @@ function pointToCategories() {
 export function setupNavigation(game: {
   canStart: () => boolean;
   start: () => void;
-  /** 점수 모드 도중이면 결과를 보여주고 true */
+  /** 나가기 전에 보여줄 것(점수 결과, 나가기 확인)이 있으면 보여주고 true */
   stopRound: () => boolean;
   /** 설정 화면으로 나가기 직전에 진행 중인 것을 정리한다. */
   leave: () => void;

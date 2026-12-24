@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://suljari.pages.dev"><img src="public/og-suljari.png" alt="술자리 게임 - 만장일치, 이어말하기" width="720" /></a>
+<a href="https://suljari.pages.dev"><img src="public/og-suljari.png" alt="술자리 게임 - 만장일치, 이어말하기, 라이어 게임" width="720" /></a>
 
 # 술자리 게임
 
@@ -16,6 +16,7 @@
 | --- | --- | --- |
 | 만장일치 | 하나, 둘, 셋! 모두 같은 답을 외치면 성공 | [▶ 해보기](https://suljari.pages.dev/manjangilchi/) |
 | 이어말하기 | 앞 두 글자를 듣고 3초 안에 뒷말 잇기 | [▶ 해보기](https://suljari.pages.dev/ieomalhagi/) |
+| 라이어 게임 | 제시어를 모르는 라이어 한 명 찾기 | [▶ 해보기](https://suljari.pages.dev/liar/) |
 
 ## 만장일치
 
@@ -58,6 +59,10 @@
 
 앞 두 글자를 듣고 3초 안에 뒷말을 잇는 네글자 게임입니다. `롯데` 하면 `월드`, `이구` 하면 `아나`! 점수 모드로 다 같이 몇 개나 성공하는지 세어볼 수도 있어요.
 
+## 라이어 게임
+
+휴대폰을 돌려가며 제시어를 몰래 보고, 한마디씩 설명하면서 제시어를 모르는 라이어를 찾는 게임입니다. 3명부터 12명까지 할 수 있습니다. `바보 라이어`를 켜면 라이어에게 다른 단어가 나와서, 라이어도 자기가 라이어인 줄 모릅니다.
+
 ## 개발 정보
 
 Vite와 TypeScript로 만든 정적 사이트입니다. 서버와 데이터베이스 없이 Cloudflare Pages에서 운영합니다.
@@ -73,11 +78,14 @@ npm run build  # 빌드
 | --- | --- |
 | `src/questions.json` | 만장일치 문제 목록 |
 | `src/ieomalhagi.json` | 이어말하기 제시어와 정답 |
+| `src/liar.json` | 라이어 게임 주제와 제시어 |
 | `src/lobby.ts` | 첫 화면(게임 고르기) 카드 동작 |
-| `src/screen.ts` | 두 게임이 같이 쓰는 설정 화면과 화면 전환 |
+| `src/screen.ts` | 게임들이 같이 쓰는 설정 화면과 화면 전환 |
 | `src/game.ts` | 유형 선택, 문제 뽑기 규칙 |
 | `src/main.ts` | 만장일치 화면과 카운트다운 동작 |
 | `src/ieomalhagi.ts` | 이어말하기 화면 동작 |
+| `src/liar-round.ts` | 라이어 뽑기 규칙 |
+| `src/liar.ts` | 라이어 게임 화면 동작 |
 | `privacy/index.html` | 개인정보처리방침 |
 | `old-site/_redirects` | 예전 주소를 새 주소로 넘기는 규칙 |
 | `AGENTS.md` | 문제 작성 규칙 |

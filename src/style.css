@@ -109,6 +109,17 @@ button,
   padding: 0 12px;
   color: var(--muted);
   text-decoration: none;
+  white-space: nowrap;
+}
+@media (max-width: 430px) {
+  .games {
+    gap: 0;
+    margin-left: -7px;
+  }
+  .games a {
+    padding: 0 7px;
+    font-size: 0.9rem;
+  }
 }
 .games [aria-current] {
   font-weight: 700;
@@ -279,6 +290,24 @@ legend small {
   content: '✓ ';
   color: var(--accent);
 }
+/* 인원 고르기 */
+.stepper {
+  display: grid;
+  grid-template-columns: 64px 1fr 64px;
+  align-items: center;
+  text-align: center;
+}
+.stepper button {
+  min-height: 56px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.stepper output {
+  font-size: 1.8rem;
+  font-weight: 900;
+}
 .start-bar {
   border-top: 1px solid var(--line);
   position: sticky;
@@ -373,6 +402,7 @@ nav {
 /* 보조 버튼도 글자만 두지 않고 테두리와 배경으로 누를 수 있음을 보여준다. */
 nav button,
 #peek,
+#leave button,
 .sub button {
   border: 2px solid var(--line);
   background: var(--panel);
@@ -421,6 +451,7 @@ nav button {
   color: var(--muted);
 }
 #signal {
+  text-wrap: balance;
   display: grid;
   place-items: center;
   min-height: 130px;
@@ -442,6 +473,76 @@ nav button {
   font-weight: 900;
   line-height: 1.2;
   color: var(--accent);
+}
+/* 라이어 게임: 누르고 있는 동안만 보이는 제시어. 라이어도 똑같은 모양이라 옆에서 봐도 티가 나지 않는다. */
+#secret {
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  width: min(100%, 420px);
+  height: 190px;
+  padding: 16px;
+  border: 2px dashed var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--muted);
+}
+#secret strong {
+  font-size: clamp(2rem, 9.5vmin, 3rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--accent);
+}
+#hold,
+#secret {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* 보기와 넘기기를 헷갈려 누르지 않게 떨어뜨려 놓는다. */
+#hold {
+  margin-bottom: 20px;
+}
+.icon {
+  width: 1.3em;
+  height: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.3em;
+  pointer-events: none;
+}
+#hold .icon {
+  margin-right: 10px;
+}
+#primary .icon {
+  margin-left: 10px;
+}
+#leave {
+  width: min(100% - 40px, 360px);
+  margin: auto;
+  padding: 24px 20px 20px;
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+}
+#leave::backdrop {
+  background: #000a;
+}
+#leave p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+#leave div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
 }
 /* 점수 모드 결과: 밝은 종이로 바꿔 게임 화면과 확실히 구분한다.
    계산서가 나오는 출력구. 출력구 위쪽으로 나간 종이는 보이지 않는다. */
@@ -575,6 +676,7 @@ footer {
   gap: 10px;
 }
 #fail,
+#hold.seen,
 [data-phase='counting'] .primary {
   --edge: #071a13;
   background: var(--panel);
@@ -622,6 +724,10 @@ footer {
   }
   #question {
     font-size: 2rem;
+  }
+  #secret {
+    height: 110px;
+    padding: 8px;
   }
   :is([data-phase='question'], [data-phase='counting'], [data-phase='reveal']) #question.word {
     font-size: 3.5rem;
@@ -756,13 +862,31 @@ footer {
 .word.demo b + b {
   color: var(--accent);
 }
-@media (min-width: 700px) {
-  #home.lobby,
+/* 라이어만 다른 카드를 받는다. */
+.secret {
+  gap: 8px;
+}
+.secret b {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 64px;
+  border-radius: 10px;
+  background: var(--text);
+  color: #1d2b24;
+}
+.secret b:nth-child(2) {
+  background: var(--hot);
+}
+@media (min-width: 900px) {
+  #home.lobby {
+    max-width: 1000px;
+  }
   .lobby ~ #about {
     max-width: 760px;
   }
   .lobby ul {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 @media (prefers-reduced-motion: reduce) {
