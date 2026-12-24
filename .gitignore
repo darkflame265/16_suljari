@@ -1,0 +1,7 @@
+node_modules
+dist
+.wrangler
+private
+docs/HANDOFF.md
+.env*
+.dev.vars*

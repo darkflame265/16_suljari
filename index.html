@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>만장일치 게임 | 준비물 없는 술게임, 술자리 게임</title>
+    <meta name="description" content="준비물 없는 술게임, 만장일치 게임! 하나, 둘, 셋에 모두 같은 답을 외치면 성공. 설치와 로그인 없이 술자리와 MT에서 무료로 바로 하세요." />
+    <!--site-verification-->
+    <meta name="theme-color" content="#0d2b20" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="만장일치 게임" />
+    <meta property="og:description" content="하나, 둘, 셋! 모두 같은 답을 외치면 성공." />
+    <meta property="og:url" content="https://manjangilchi.pages.dev/" />
+    <meta property="og:image" content="https://manjangilchi.pages.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://manjangilchi.pages.dev/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "만장일치 게임",
+        "url": "https://manjangilchi.pages.dev/",
+        "alternateName": ["만장일치", "만장일치 술게임"],
+        "description": "준비물 없는 술게임, 만장일치 게임! 하나, 둘, 셋에 모두 같은 답을 외치면 성공. 설치와 로그인 없이 술자리와 MT에서 무료로 바로 하세요.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "ko",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+      }
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="home">
+      <header>
+        <h1>만장일치</h1>
+        <p>하나, 둘, 셋! 모두 같은 답을 외치면 성공</p>
+      </header>
+
+      <fieldset class="modes">
+        <legend>진행 방식</legend>
+        <div>
+        <label class="card">
+          <input type="radio" name="mode" value="nohost" />
+          <strong>사회자 없음</strong>
+          <span>다 같이 화면을 봐요</span>
+        </label>
+        <label class="card">
+          <input type="radio" name="mode" value="host" />
+          <strong>사회자 있음</strong>
+          <span>한 명이 읽고 세어줘요</span>
+        </label>
+        </div>
+      </fieldset>
+
+      <fieldset id="category-section">
+        <legend>문제 유형<small>1개 이상 골라주세요</small></legend>
+        <label class="row"><span>일반 유형 전체</span><input type="checkbox" id="all" /></label>
+        <div id="categories"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>설정</legend>
+        <label class="row">
+          <span>카운트다운<small>화면에서 3, 2, 1을 세어줘요</small></span>
+          <input type="checkbox" role="switch" id="countdown" />
+        </label>
+        <label class="row">
+          <span>자동으로 카운트다운<small id="auto-count-help"></small></span>
+          <input type="checkbox" role="switch" id="auto-count" aria-describedby="auto-count-help" />
+        </label>
+        <label class="row">
+          <span>자동으로 다음 문제<small id="auto-help"></small></span>
+          <input type="checkbox" role="switch" id="auto" aria-describedby="auto-help" />
+        </label>
+      </fieldset>
+
+      <div class="start-bar">
+        <button id="start" class="primary"></button>
+      </div>
+    </main>
+
+    <article id="about">
+      <h2>만장일치 게임이란?</h2>
+      <p>질문 하나를 보고 모두가 동시에 답을 외치는 게임이에요. 전원이 같은 답을 말하면 성공, 한 명이라도 다르면 실패예요. 준비물이 없어서 술자리, MT, 모임에서 바로 할 수 있는 술게임이에요.</p>
+
+      <!-- 광고 자리 1: 애드센스 코드를 이 안에 넣는다 -->
+      <div class="ad"></div>
+
+      <h2>게임 방법</h2>
+      <ol>
+        <li>진행 방식과 문제 유형을 고르고 시작해요.</li>
+        <li>질문을 보고 마음속으로 답을 정해요. 서로 상의하지 않아요.</li>
+        <li>하나, 둘, 셋에 맞춰 모두 동시에 답을 외쳐요.</li>
+        <li>답이 모두 같으면 성공! 다음 문제로 넘어가요.</li>
+      </ol>
+
+      <h2>규칙</h2>
+      <ul>
+        <li>내가 좋아하는 답보다 모두가 말할 것 같은 답을 고르는 게 유리해요.</li>
+        <li>늦게 말하거나 답을 바꾸면 실패로 해요.</li>
+        <li>비슷한 답을 같은 답으로 볼지는 시작하기 전에 정해두세요.</li>
+        <li>몇 문제 중 몇 번 성공할지 목표를 정하면 더 재미있어요.</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+      <h3>몇 명이서 할 수 있나요?</h3>
+      <p>두 명부터 할 수 있어요. 사람이 많을수록 만장일치가 어려워져요.</p>
+      <h3>설치나 로그인이 필요한가요?</h3>
+      <p>아니요. 휴대폰이나 컴퓨터 브라우저에서 무료로 바로 할 수 있어요.</p>
+      <h3>사회자가 꼭 있어야 하나요?</h3>
+      <p>아니요. 사회자가 없으면 화면이 3, 2, 1을 대신 세어줘요. 사회자가 있으면 한 명이 질문을 읽고 세어주면 돼요.</p>
+      <h3>준비물 없이 할 수 있는 술자리 게임인가요?</h3>
+      <p>네. 휴대폰 한 대만 있으면 돼요. 카드나 주사위가 필요 없고 규칙이 간단해서 처음 만난 사이에도 하기 좋아요.</p>
+      <h3>술을 안 마셔도 할 수 있나요?</h3>
+      <p>네. 벌칙 없이 해도 되니 MT, 가족 모임, 친구 모임에서도 할 수 있어요.</p>
+      <h3>같은 질문이 또 나오나요?</h3>
+      <p>한 번 나온 질문은 다시 섞기 전까지 나오지 않아요.</p>
+
+      <!-- 광고 자리 2 -->
+      <div class="ad"></div>
+
+      <h2>만장일치 게임 질문 예시</h2>
+      <p>질문은 모두 %QUESTION_COUNT%개이고, 게임에서는 무작위로 나와요.</p>
+      <!--question-examples-->
+    </article>
+
+    <main id="game" hidden>
+      <nav>
+        <button id="exit">← 설정</button>
+        <span id="category"></span>
+        <button id="sound"></button>
+      </nav>
+      <section id="stage">
+        <h2 id="question" aria-live="polite"></h2>
+        <p id="signal" aria-live="assertive"></p>
+      </section>
+      <footer>
+        <div id="auto-bar" hidden><p></p><i></i></div>
+        <button id="primary" class="primary"></button>
+        <div class="sub">
+          <button id="back">이전 문제</button>
+          <button id="skip">다른 문제</button>
+          <button id="again">한 번 더 세기</button>
+        </div>
+      </footer>
+    </main>
+
+    <noscript>이 게임을 하려면 JavaScript를 켜주세요.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

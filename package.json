@@ -1,0 +1,18 @@
+{
+  "name": "unanimous",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "deploy": "node -e \"require('fs').accessSync('private/head.html')\" && npm test && npm run build && npx --yes wrangler pages deploy dist --project-name manjangilchi --branch main",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
