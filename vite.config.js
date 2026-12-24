@@ -1,4 +1,5 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import questions from './src/questions.json' with { type: 'json' };
 import words from './src/ieomalhagi.json' with { type: 'json' };
@@ -118,7 +119,60 @@ if (location.hostname === 'suljari.pages.dev') {
   ],
 });
 
+/**
+ * 인터넷이 약해도 한 번 연 게임이 다시 열리게 한다(src/sw.js).
+ * 문제가 생기면 false로 바꿔 배포한다. 다시 접속한 기기에서 저장본과 서비스 워커가 스스로 지워진다.
+ * sw.js 파일을 그냥 없애면 이미 설치된 기기에 남을 수 있으니 지우지 말 것.
+ */
+const OFFLINE = true;
+const REMOVE_SW = `self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith('suljari-')).map((key) => caches.delete(key))))
+      .then(() => self.registration.unregister()),
+  );
+});
+`;
+const OFFLINE_PAGES = ['', 'manjangilchi/', 'ieomalhagi/', 'liar/', 'privacy/', 'feedback/'];
+const offline = () => ({
+  name: 'offline',
+  apply: 'build',
+  // 처음 여는 속도에 영향이 없게 페이지를 다 띄운 뒤 저장한다. localhost는 다른 작업과 섞이지 않게 뺀다.
+  transformIndexHtml: () =>
+    OFFLINE
+      ? [
+          {
+            tag: 'script',
+            injectTo: 'body',
+            children: `
+if ('serviceWorker' in navigator && location.hostname !== 'localhost')
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+`,
+          },
+        ]
+      : [],
+  writeBundle({ dir }) {
+    if (!OFFLINE) return writeFileSync(`${dir}/sw.js`, REMOVE_SW);
+    const files = [
+      ...OFFLINE_PAGES.map((page) => [`/${page}`, `${page}index.html`]),
+      ...readdirSync(`${dir}/assets`).map((name) => [`/assets/${name}`, `assets/${name}`]),
+      ...['favicon.ico', 'favicon.svg'].map((name) => [`/${name}`, name]),
+    ];
+    const source = readFileSync('src/sw.js', 'utf8');
+    const hash = createHash('sha256').update(source);
+    for (const [url, file] of files) hash.update(url).update(readFileSync(`${dir}/${file}`));
+    writeFileSync(
+      `${dir}/sw.js`,
+      source
+        .replace('__VERSION__', hash.digest('hex').slice(0, 12))
+        .replace('__FILES__', JSON.stringify(files.map(([url]) => url))),
+    );
+  },
+});
+
 export default defineConfig({
-  plugins: [gameCards(), examples(), siteVerification(), analytics()],
+  plugins: [gameCards(), examples(), siteVerification(), analytics(), offline()],
   build: { rolldownOptions: { input: ['index.html', 'manjangilchi/index.html', 'ieomalhagi/index.html', 'liar/index.html', 'privacy/index.html', 'feedback/index.html', '404.html'] } },
 });

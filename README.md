@@ -79,6 +79,7 @@ npm run build  # 빌드
 | `src/questions.json` | 만장일치 문제 목록 |
 | `src/ieomalhagi.json` | 이어말하기 제시어와 정답 |
 | `src/liar.json` | 라이어 게임 주제와 제시어 |
+| `src/sw.js` | 인터넷이 약해도 한 번 연 게임이 다시 열리게 하는 서비스 워커 |
 | `404.html` | 없는 주소로 들어왔을 때 나오는 화면 |
 | `src/game-card.ts` | 게임 카드를 누르는 효과 (첫 화면, 게임 페이지 아래쪽) |
 | `src/screen.ts` | 게임들이 같이 쓰는 설정 화면과 화면 전환 |
