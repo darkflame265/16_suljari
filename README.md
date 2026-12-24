@@ -79,7 +79,8 @@ npm run build  # 빌드
 | `src/questions.json` | 만장일치 문제 목록 |
 | `src/ieomalhagi.json` | 이어말하기 제시어와 정답 |
 | `src/liar.json` | 라이어 게임 주제와 제시어 |
-| `src/lobby.ts` | 첫 화면(게임 고르기) 카드 동작 |
+| `404.html` | 없는 주소로 들어왔을 때 나오는 화면 |
+| `src/game-card.ts` | 게임 카드를 누르는 효과 (첫 화면, 게임 페이지 아래쪽) |
 | `src/screen.ts` | 게임들이 같이 쓰는 설정 화면과 화면 전환 |
 | `src/game.ts` | 유형 선택, 문제 뽑기 규칙 |
 | `src/main.ts` | 만장일치 화면과 카운트다운 동작 |

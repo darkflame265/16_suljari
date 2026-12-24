@@ -1,3 +1,4 @@
+import './game-card';
 import {
   CATEGORY_GROUPS,
   GENERAL,

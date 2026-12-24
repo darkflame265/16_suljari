@@ -21,6 +21,45 @@ const listOf = (groups, max, format) =>
     })
     .join('\n');
 
+/** 게임 카드. 첫 화면에는 모두, 게임 페이지에는 자기를 뺀 나머지를 작게 넣는다. */
+const GAMES = [
+  {
+    path: '/manjangilchi/',
+    name: '만장일치',
+    demo: '<span class="demo same" aria-hidden="true"><b>치킨!</b><b>치킨!</b><b>치킨!</b></span>',
+    text: '하나, 둘, 셋! 모두 같은 답을 외치면 성공',
+    short: '동시에 같은 답 외치기',
+  },
+  {
+    path: '/ieomalhagi/',
+    name: '이어말하기',
+    demo: '<span class="demo word" aria-hidden="true"><b>롯데</b><b>월드!</b></span>',
+    text: '앞 두 글자를 듣고 3초 안에 뒷말 잇기',
+    short: '3초 안에 뒷말 잇기',
+  },
+  {
+    path: '/liar/',
+    name: '라이어 게임',
+    demo: '<span class="demo secret" aria-hidden="true"><b>판다</b><b>라이어</b><b>판다</b></span>',
+    text: '제시어를 모르는 라이어 한 명 찾기',
+    short: '숨은 라이어 찾기',
+  },
+];
+const cardsOf = (games, text) =>
+  games
+    .map(
+      (game) =>
+        `<li><a class="game-card" href="${game.path}">${game.demo}<strong>${game.name}</strong><span>${game[text]}</span></a></li>`,
+    )
+    .join('\n');
+const gameCards = () => ({
+  name: 'game-cards',
+  transformIndexHtml: (html, { path }) =>
+    html
+      .replace('<!--game-cards-->', cardsOf(GAMES, 'text'))
+      .replace('<!--other-games-->', cardsOf(GAMES.filter((game) => !path.startsWith(game.path)), 'short')),
+});
+
 /** 검색 로봇도 읽을 수 있게 게임들의 예시와 문제 수를 HTML에 넣는다. */
 const examples = () => ({
   name: 'question-examples',
@@ -80,6 +119,6 @@ if (location.hostname === 'suljari.pages.dev') {
 });
 
 export default defineConfig({
-  plugins: [examples(), siteVerification(), analytics()],
-  build: { rolldownOptions: { input: ['index.html', 'manjangilchi/index.html', 'ieomalhagi/index.html', 'liar/index.html', 'privacy/index.html', 'feedback/index.html'] } },
+  plugins: [gameCards(), examples(), siteVerification(), analytics()],
+  build: { rolldownOptions: { input: ['index.html', 'manjangilchi/index.html', 'ieomalhagi/index.html', 'liar/index.html', 'privacy/index.html', 'feedback/index.html', '404.html'] } },
 });

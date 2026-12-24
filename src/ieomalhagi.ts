@@ -1,3 +1,4 @@
+import './game-card';
 import words from './ieomalhagi.json';
 import { Deck, SCORE_COUNTS } from './deck';
 import { showReceipt } from './receipt';

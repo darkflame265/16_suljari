@@ -1,3 +1,4 @@
+import './game-card';
 import words from './liar.json';
 import { Deck } from './deck';
 import { MAX_PLAYERS, MIN_PLAYERS, newRound, secretFor } from './liar-round';

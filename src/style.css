@@ -130,7 +130,7 @@ button,
   text-decoration-thickness: 3px;
   text-underline-offset: 8px;
 }
-#about a {
+#about a:not(.game-card) {
   color: var(--accent);
 }
 h1 {
@@ -376,6 +376,47 @@ legend small {
   gap: 20px;
   margin-top: 40px;
   font-size: 0.85rem;
+}
+
+/* 제시어 예시는 접어두고, 내용은 검색 로봇이 읽을 수 있게 HTML에 남긴다. */
+#about details {
+  margin-top: 32px;
+  padding: 0 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+#about details[open] {
+  padding-bottom: 16px;
+}
+#about summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  list-style: none;
+  cursor: pointer;
+}
+#about summary::-webkit-details-marker {
+  display: none;
+}
+#about summary h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+#about summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: -5px;
+  border: solid var(--accent);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+#about details[open] summary::after {
+  margin-top: 5px;
+  transform: rotate(225deg);
 }
 
 /* 광고가 늦게 떠도 본문이 밀리지 않게 높이를 미리 잡아둔다. */
@@ -833,6 +874,13 @@ footer {
 #home.lobby {
   padding-top: max(28px, env(safe-area-inset-top));
 }
+/* 없는 주소(404) */
+.not-found {
+  padding-bottom: 48px !important;
+}
+.not-found h1 {
+  font-size: 2rem;
+}
 .lobby ul {
   display: grid;
   gap: 16px;
@@ -872,7 +920,7 @@ footer {
   color: var(--text);
 }
 .game-card:is(.touched, :focus-visible) .demo b {
-  transform: scale(1.14);
+  transform: scale(var(--pop, 1.14));
 }
 /* 터치 기기에서는 손을 뗀 뒤에도 hover가 남아서 마우스가 있을 때만 쓴다. */
 @media (hover: hover) {
@@ -885,7 +933,7 @@ footer {
     color: var(--text);
   }
   .game-card:hover .demo b {
-    transform: scale(1.14);
+    transform: scale(var(--pop, 1.14));
   }
   .game-card:hover:active {
     transform: scale(1.01);
@@ -966,6 +1014,79 @@ footer {
 }
 .secret b:nth-child(2) {
   background: var(--hot);
+}
+/* 게임 페이지 아래쪽의 작은 카드 */
+#about .other-games {
+  --pop: 1.04;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0;
+  margin-top: 12px;
+  list-style: none;
+}
+#about .other-games li {
+  display: grid;
+  margin: 0;
+}
+.other-games .game-card {
+  padding: 10px 10px 14px;
+  border-radius: 16px;
+  font-size: 0.875rem;
+}
+.other-games strong {
+  font-size: 1.15rem;
+}
+.other-games .demo {
+  height: 60px;
+  margin-bottom: 10px;
+  font-size: 0.75rem;
+}
+.other-games .same {
+  gap: 4px;
+}
+.other-games .same b {
+  padding: 4px 5px;
+  border-radius: 8px;
+}
+.other-games .same b::after {
+  border-width: 5px 5px 0;
+}
+.other-games .same b:nth-child(2) {
+  margin-top: -12px;
+}
+.other-games .word.demo {
+  gap: 6px;
+  font-size: 1.4rem;
+}
+.other-games .secret {
+  gap: 4px;
+}
+.other-games .secret b {
+  width: 36px;
+  height: 40px;
+  border-radius: 6px;
+}
+@media (max-width: 359px) {
+  .other-games .game-card {
+    padding-inline: 8px;
+  }
+  .other-games .demo {
+    font-size: 0.68rem;
+  }
+  .other-games .same {
+    gap: 3px;
+  }
+  .other-games .same b {
+    padding-inline: 3px;
+  }
+  .other-games .word.demo {
+    gap: 4px;
+    font-size: 1.2rem;
+  }
+  .other-games .secret b {
+    width: 33px;
+  }
 }
 @media (min-width: 900px) {
   #home.lobby {
