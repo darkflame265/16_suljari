@@ -8,7 +8,7 @@ export const QUESTIONS: Record<Category, string[]> = data;
 export const CATEGORIES = Object.keys(data) as Category[];
 
 /** 시작 화면에서 유형을 묶어 보여주는 순서. 여기 없는 유형은 '일반'에 들어간다. */
-const SPECIAL: Category[] = ['둘 중 하나', '셋 중 하나', '우리끼리'];
+const SPECIAL: Category[] = ['둘 중 하나', '우리끼리'];
 export const GENERAL = CATEGORIES.filter((c) => !SPECIAL.includes(c));
 export const CATEGORY_GROUPS = [
   { name: '일반', help: '여러 개 고를 수 있어요', categories: GENERAL },

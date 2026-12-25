@@ -12,8 +12,8 @@ describe('문제 데이터', () => {
     const bad = Object.values(QUESTIONS).flat().filter((q) => /[?？()]|제외|(하면|다면|은|는)$/.test(q));
     expect(bad).toEqual([]);
   });
-  it('유형은 9개이고 기본으로는 일반 유형을 모두 고른다', () => {
-    expect(CATEGORIES).toHaveLength(9);
+  it('유형은 8개이고 기본으로는 일반 유형을 모두 고른다', () => {
+    expect(CATEGORIES).toHaveLength(8);
     expect(defaultSettings().categories).toEqual(GENERAL);
     expect(restoreSettings({ categories: [] }).categories).toEqual(GENERAL);
   });
